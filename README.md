@@ -62,7 +62,7 @@ docker compose up --build          # сервис (1 CPU, 512 МБ) + Prometheus
 kubectl apply -f deploy/k8s/       # Deployment, Service, HPA, PDB
 ```
 
-Образ публикуется конвейером CI в `ghcr.io/snailbaha/engine-diag` при создании тега `v*`.
+Конвейер CI на каждый коммит поднимает кластер kind, применяет эти манифесты и проверяет сервис запросом через Service. Образ публикуется конвейером CI в `ghcr.io/snailbaha/engine-diag` при создании тега `v*`.
 
 ## API
 
