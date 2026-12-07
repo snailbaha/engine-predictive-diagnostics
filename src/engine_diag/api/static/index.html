@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Диагностика двигателя — панель</title>
+<style>
+  :root { --bg:#0f1419; --panel:#1a2029; --line:#2b3440; --text:#e6e9ee; --muted:#8b96a5;
+          --ok:#3fb950; --warn:#d29922; --bad:#f85149; --accent:#58a6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 "Segoe UI",Arial,sans-serif; }
+  header { padding:14px 22px; border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
+  h1 { font-size:18px; margin:0; font-weight:600; }
+  header span { color:var(--muted); font-size:13px; }
+  main { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:16px; padding:16px 22px; }
+  @media (max-width:980px) { main { grid-template-columns:1fr; } }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px; }
+  .panel h2 { font-size:12px; margin:0 0 10px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.05em; }
+  .controls { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-bottom:14px; }
+  label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
+  select, input[type=range], button { font:inherit; }
+  select { background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
+  button { background:var(--accent); color:#04111f; border:0; border-radius:6px; padding:7px 14px; font-weight:600; cursor:pointer; }
+  .charts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .chart { background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:8px 10px; }
+  .chart .t { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); }
+  .chart .t b { color:var(--text); font-weight:600; font-variant-numeric:tabular-nums; }
+  canvas { width:100%; height:70px; display:block; }
+  .status { font-size:22px; font-weight:700; padding:12px; border-radius:6px; text-align:center; margin-bottom:6px; }
+  .status.ok { background:rgba(63,185,80,.15); color:var(--ok); }
+  .status.fault { background:rgba(248,81,73,.15); color:var(--bad); }
+  .status.unknown_anomaly { background:rgba(210,153,34,.15); color:var(--warn); }
+  .sub { text-align:center; color:var(--muted); font-size:12px; margin-bottom:12px; }
+  .bar { display:grid; grid-template-columns:150px 1fr 48px; gap:8px; align-items:center; font-size:12px; margin:4px 0; }
+  .bar .track { background:var(--bg); border-radius:3px; height:10px; overflow:hidden; }
+  .bar .fill { height:100%; background:var(--accent); width:0; transition:width .3s; }
+  .bar .v { text-align:right; font-variant-numeric:tabular-nums; color:var(--muted); }
+  .kv { display:grid; grid-template-columns:1fr auto; gap:4px 12px; font-size:13px; }
+  .kv span:nth-child(odd) { color:var(--muted); }
+  .kv span:nth-child(even) { font-variant-numeric:tabular-nums; text-align:right; }
+  .stack { display:flex; flex-direction:column; gap:16px; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; font-weight:600; }
+  .pill.ok { background:rgba(63,185,80,.15); color:var(--ok); }
+  .pill.warning, .pill.collecting { background:rgba(210,153,34,.15); color:var(--warn); }
+  .pill.alert { background:rgba(248,81,73,.15); color:var(--bad); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Предиктивная диагностика двигателя</h1>
+  <span id="modelInfo">загрузка…</span>
+</header>
+<main>
+  <section class="panel">
+    <h2>Поток телеметрии OBD-II (симулятор)</h2>
+    <div class="controls">
+      <label>Двигатель
+        <select id="engine">
+          <option value="petrol_na">Бензин атмосферный</option>
+          <option value="petrol_turbo">Бензин турбо</option>
+          <option value="diesel">Дизель</option>
+        </select></label>
+      <label>Режим езды
+        <select id="regime">
+          <option value="city">Город</option>
+          <option value="highway">Трасса</option>
+          <option value="warmup">Прогрев</option>
+        </select></label>
+      <label>Внедрить неисправность
+        <select id="fault">
+          <option value="normal">Нет (исправен)</option>
+          <option value="overheating">Перегрев</option>
+          <option value="low_oil_pressure">Низкое давление масла</option>
+          <option value="intake_leak">Утечка во впуске</option>
+          <option value="misfire">Пропуски зажигания</option>
+          <option value="thermostat_stuck_open">Термостат заклинил (нет в обучении)</option>
+        </select></label>
+      <label>Выраженность: <span id="sevVal">0.70</span>
+        <input type="range" id="severity" min="0.15" max="1" step="0.05" value="0.7"></label>
+      <button id="toggle">Пауза</button>
+    </div>
+    <div class="charts" id="charts"></div>
+  </section>
+
+  <div class="stack">
+    <section class="panel">
+      <h2>Диагноз</h2>
+      <div class="status ok" id="status">—</div>
+      <div class="sub" id="statusSub"></div>
+      <div id="probs"></div>
+    </section>
+    <section class="panel">
+      <h2>Аномальность и вклад датчиков</h2>
+      <div class="kv" style="margin-bottom:10px">
+        <span>Оценка автоэнкодера</span><span id="score">—</span>
+        <span>Порог (99-й перцентиль нормы)</span><span id="thr">—</span>
+      </div>
+      <div id="contrib"></div>
+    </section>
+    <section class="panel">
+      <h2>Сервис</h2>
+      <div class="kv">
+        <span>Вывод модели на окно</span><span id="lat">—</span>
+        <span>Запрос целиком (с сетью)</span><span id="rt">—</span>
+        <span>Обработано окон</span><span id="count">0</span>
+        <span>Дрейф данных (PSI)</span><span id="drift">—</span>
+        <span>Максимальный PSI</span><span id="psiMax">—</span>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+const SENSORS = [["Обороты","об/мин"],["Нагрузка","%"],["Дроссель","%"],["Темп. ОЖ","°C"],
+                 ["Давление масла","бар"],["MAP","кПа"],["MAF","г/с"],["Топл. коррекция","%"]];
+const KEYS = ["rpm","engine_load","throttle","coolant_temp","oil_pressure","map","maf","fuel_trim"];
+const CLASS_RU = {normal:"Норма", overheating:"Перегрев", low_oil_pressure:"Низкое давление масла",
+                  intake_leak:"Утечка во впуске", misfire:"Пропуски зажигания"};
+const STATUS_RU = {ok:"ИСПРАВЕН", fault:"НЕИСПРАВНОСТЬ", unknown_anomaly:"НЕИЗВЕСТНАЯ АНОМАЛИЯ"};
+const $ = id => document.getElementById(id);
+let running = true, count = 0;
+
+const charts = $("charts");
+SENSORS.forEach(([name, unit], i) => {
+  const d = document.createElement("div");
+  d.className = "chart";
+  d.innerHTML = `<div class="t"><span>${name}, ${unit}</span><b id="val${i}">—</b></div><canvas id="c${i}"></canvas>`;
+  charts.appendChild(d);
+});
+
+function bars(el, entries, color) {
+  el.innerHTML = entries.map(([label, v]) =>
+    `<div class="bar"><span>${label}</span><div class="track"><div class="fill" style="width:${(v*100).toFixed(1)}%;background:${color}"></div></div><span class="v">${(v*100).toFixed(1)}%</span></div>`).join("");
+}
+
+function draw(i, series) {
+  const cv = $("c" + i), dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const g = cv.getContext("2d");
+  g.scale(dpr, dpr);
+  let lo = Math.min(...series), hi = Math.max(...series);
+  const pad = (hi - lo) * 0.15 || 1; lo -= pad; hi += pad;
+  g.strokeStyle = "#58a6ff"; g.lineWidth = 1.5; g.beginPath();
+  series.forEach((v, k) => {
+    const x = k / (series.length - 1) * w, y = h - (v - lo) / (hi - lo) * h;
+    k ? g.lineTo(x, y) : g.moveTo(x, y);
+  });
+  g.stroke();
+  $("val" + i).textContent = series[series.length - 1].toFixed(i === 4 ? 2 : 1);
+}
+
+async function step() {
+  if (!running) return;
+  const q = new URLSearchParams({engine:$("engine").value, regime:$("regime").value,
+                                 fault:$("fault").value, severity:$("severity").value});
+  const t0 = performance.now();
+  try {
+    const r = await fetch("/demo/step?" + q);
+    const data = await r.json();
+    const rt = performance.now() - t0;
+    const res = data.result;
+    KEYS.forEach((_, i) => draw(i, data.window.map(row => row[i])));
+    $("status").className = "status " + res.status;
+    $("status").textContent = STATUS_RU[res.status];
+    $("statusSub").textContent = res.status === "unknown_anomaly"
+      ? "классификатор не узнал неисправность, но автоэнкодер видит отклонение"
+      : `${CLASS_RU[res.fault]} · уверенность ${(res.confidence*100).toFixed(1)}%`;
+    bars($("probs"), Object.entries(res.probabilities).map(([k, v]) => [CLASS_RU[k], v]), "#58a6ff");
+    $("score").textContent = res.anomaly_score.toFixed(3);
+    $("score").style.color = res.is_anomaly ? "var(--bad)" : "var(--ok)";
+    $("thr").textContent = res.anomaly_threshold.toFixed(3);
+    bars($("contrib"), KEYS.map((k, i) => [SENSORS[i][0], res.sensor_contribution[k]]), "#d29922");
+    $("lat").textContent = res.inference_ms.toFixed(2) + " мс";
+    $("rt").textContent = rt.toFixed(0) + " мс";
+    $("count").textContent = ++count;
+  } catch (e) { $("statusSub").textContent = "нет связи с сервисом"; }
+}
+
+async function drift() {
+  try {
+    const d = await (await fetch("/drift")).json();
+    const ru = {ok:"стабильно", warning:"умеренный", alert:"значимый", collecting:"сбор данных"};
+    $("drift").innerHTML = `<span class="pill ${d.status}">${ru[d.status]}</span>`;
+    const vals = Object.values(d.psi);
+    $("psiMax").textContent = vals.length ? Math.max(...vals).toFixed(3) : `${d.samples}/100 окон`;
+  } catch (e) {}
+}
+
+fetch("/model").then(r => r.json()).then(m => {
+  $("modelInfo").textContent = `модель ${m.classifier} · версия ${m.version} · окно ${m.window} отсчётов @ ${m.sample_rate_hz} Гц · потоков: ${m.threads}`;
+});
+$("severity").oninput = e => $("sevVal").textContent = (+e.target.value).toFixed(2);
+$("toggle").onclick = () => { running = !running; $("toggle").textContent = running ? "Пауза" : "Продолжить"; };
+setInterval(step, 1200); setInterval(drift, 4000); step(); drift();
+</script>
+</body>
+</html>
