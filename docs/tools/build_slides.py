@@ -266,7 +266,7 @@ def build() -> list[Slide]:
         s.text(x + 0.25, 3.55, w4 - 0.5, 0.7, Para(num, size=32, bold=True, color=AMBER))
         s.text(x + 0.25, 4.3, w4 - 0.5, 0.75, Para(head, size=17, bold=True, color=WHITE))
         s.text(x + 0.25, 5.1, w4 - 0.5, 1.1, Para(body, size=14, color="CBD2D9"))
-    s.notes = "Переключаюсь на браузер. Сценарий демонстрации — в файле docs/DEMO.md."
+    s.notes = "Переключаюсь на браузер и показываю четыре шага."
     slides.append(s)
 
     # 12. Выводы
