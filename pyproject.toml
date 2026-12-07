@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "engine-diag"
+version = "1.0.0"
+description = "Предиктивная диагностика двигателя автомобиля по данным OBD-II/CAN на Edge-устройстве"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "onnxruntime",
+    "fastapi",
+    "uvicorn",
+    "prometheus-client",
+    "psutil",
+]
+
+[project.optional-dependencies]
+train = ["torch", "onnx", "captum", "scikit-learn", "matplotlib"]
+dev = ["pytest", "httpx", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+engine_diag = ["api/static/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

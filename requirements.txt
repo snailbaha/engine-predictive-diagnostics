@@ -1,0 +1,7 @@
+# Зависимости рабочего образа (вывод модели и API)
+numpy>=1.26
+onnxruntime>=1.18
+fastapi>=0.110
+uvicorn>=0.29
+prometheus-client>=0.19
+psutil>=5.9

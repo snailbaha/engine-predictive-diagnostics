@@ -1,0 +1,11 @@
+# Обучение, анализ и тесты
+-r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+onnx>=1.16
+captum>=0.7
+scikit-learn>=1.4
+matplotlib>=3.8
+pytest>=8.0
+httpx>=0.26
+ruff>=0.4
