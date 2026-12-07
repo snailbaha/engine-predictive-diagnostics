@@ -82,6 +82,43 @@ jobs:
           docker tag ${{ env.IMAGE }}:ci ${{ env.IMAGE }}:${GITHUB_REF_NAME#v}
           docker push ${{ env.IMAGE }}:${GITHUB_REF_NAME#v}
 
+  kubernetes:
+    name: Развёртывание в кластере Kubernetes (kind)
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      K8S_IMAGE: ghcr.io/snailbaha/engine-diag:1.0.0   # тег из deploy/k8s/deployment.yaml
+    steps:
+      - uses: actions/checkout@v4
+      - name: Сборка образа
+        run: docker build -t "$K8S_IMAGE" .
+      - name: Создание кластера
+        uses: helm/kind-action@v1
+        with:
+          cluster_name: engine-diag
+      - name: Загрузка образа в кластер
+        run: kind load docker-image "$K8S_IMAGE" --name engine-diag
+      - name: Применение манифестов
+        run: |
+          kubectl apply -f deploy/k8s/
+          kubectl -n engine-diag rollout status deployment/engine-diag --timeout=240s
+      - name: Состояние кластера
+        if: always()
+        run: |
+          kubectl get nodes -o wide
+          kubectl -n engine-diag get deployment,pods,service,hpa,pdb -o wide
+          kubectl -n engine-diag describe pods | tail -n 40
+      - name: Запрос к сервису через Service
+        run: |
+          kubectl -n engine-diag port-forward service/engine-diag 8080:80 &
+          for i in $(seq 1 30); do curl -fs http://localhost:8080/ready && break; sleep 1; done
+          echo
+          curl -fs "http://localhost:8080/demo/step?fault=overheating&severity=1" | grep -o '"status":"[a-z_]*","fault":"[a-z_]*"'
+          curl -fs http://localhost:8080/metrics | grep diag_predictions_total
+      - name: Журнал подов
+        if: always()
+        run: kubectl -n engine-diag logs deployment/engine-diag --all-containers --tail=30
+
   manifests:
     name: Проверка манифестов Kubernetes
     runs-on: ubuntu-latest
