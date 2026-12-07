@@ -42,7 +42,6 @@
 | 3. Проектная документация | [PDF](docs/03_System_Design.pdf) · [DOCX](docs/03_System_Design.docx) |
 | 6. Итоговый отчёт | [PDF](docs/04_Final_Report.pdf) · [DOCX](docs/04_Final_Report.docx) |
 | 7. Презентация | [PDF](docs/05_Presentation.pdf) · [PPTX](docs/05_Presentation.pptx) |
-| Демонстрация и защита | [сценарий демо](docs/DEMO.md) · [вопросы и ответы](docs/QA.md) |
 
 ## Результаты
 

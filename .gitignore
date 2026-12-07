@@ -6,3 +6,5 @@ __pycache__/
 data/*.npz
 models/*.pt
 docs/_preview/
+docs/DEMO.md
+docs/QA.md
