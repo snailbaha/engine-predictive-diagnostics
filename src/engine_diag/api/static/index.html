@@ -289,7 +289,7 @@
     </div>
 
     <section class="panel grow">
-      <p class="eyebrow">Датчики · окно 12,8 с</p>
+      <p class="eyebrow">Датчики · скользящее окно 12,8 с</p>
       <div class="sensors" id="sensors"></div>
     </section>
 
@@ -333,6 +333,8 @@
 const SENSORS = [["Обороты","об/мин",0],["Нагрузка","%",1],["Дроссель","%",1],["Температура ОЖ","°C",1],
                  ["Давление масла","бар",2],["Давление во впуске","кПа",1],["Расход воздуха","г/с",1],["Топливная коррекция","%",1]];
 const KEYS = ["rpm","engine_load","throttle","coolant_temp","oil_pressure","map","maf","fuel_trim"];
+const MIN_SPAN = [800, 25, 25, 8, 0.8, 20, 8, 8];          // минимальный размах шкалы графика по датчикам
+const SESSION = Math.random().toString(36).slice(2, 12);   // свой непрерывный поток для каждой вкладки
 // круговые приборы: индекс датчика, диапазон, опасная зона [от, до]
 const DIALS = [{i:0, min:0, max:6500, zone:[5500,6500]}, {i:3, min:40, max:130, zone:[105,130]}, {i:4, min:0, max:6, zone:[0,1]}];
 const CLASS_RU = {normal:"Норма", overheating:"Перегрев", low_oil_pressure:"Низкое давление масла",
@@ -356,7 +358,7 @@ if (qs.get("severity")) $("severity").value = qs.get("severity");
 for (const k of Object.keys(state)) {
   const box = $(k);
   const sync = () => box.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === state[k]));
-  box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state[k] = b.dataset.v; sync(); step(); });
+  box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state[k] = b.dataset.v; sync(); });
   sync();
 }
 
@@ -394,7 +396,9 @@ function draw(i, series, hot) {
   cv.width = w * dpr; cv.height = h * dpr;
   const g = cv.getContext("2d"); g.scale(dpr, dpr);
   const mn = Math.min(...series), mx = Math.max(...series);
-  let lo = mn, hi = mx; const pad = (hi - lo) * 0.18 || 1; lo -= pad; hi += pad;
+  // шкала не уже минимального размаха датчика, иначе мелкий шум растягивается на весь график
+  const mid = (mn + mx) / 2, half = Math.max((mx - mn) / 2 * 1.18, MIN_SPAN[i] / 2);
+  const lo = mid - half, hi = mid + half;
   const X = k => k / (series.length - 1) * w, Y = v => h - (v - lo) / (hi - lo) * h;
   g.beginPath(); series.forEach((v, k) => k ? g.lineTo(X(k), Y(v)) : g.moveTo(X(k), Y(v)));
   g.strokeStyle = hot ? "#f59e0b" : "#5ea6ff"; g.lineWidth = 1.7; g.lineJoin = "round"; g.stroke();
@@ -432,10 +436,11 @@ function logEvent(res) {
 
 async function step() {
   if (!running) return;
-  const q = new URLSearchParams({...state, severity:$("severity").value});
+  const q = new URLSearchParams({session:SESSION, ...state, severity:$("severity").value});
   const t0 = performance.now();
   try {
-    const data = await (await fetch("/demo/step?" + q)).json();
+    // непрерывный поток: каждый запрос сдвигает окно на 1,2 с по одной записи
+    const data = await (await fetch("/demo/stream?" + q)).json();
     const rt = performance.now() - t0, res = data.result;
     const contrib = KEYS.map(k => res.sensor_contribution[k]);
     const hotIdx = res.is_anomaly ? contrib.indexOf(Math.max(...contrib)) : -1;

@@ -217,7 +217,8 @@ kubectl apply -f deploy/k8s/       # Deployment, Service, HPA, PDB
 | `GET /metrics` | метрики Prometheus |
 | `GET /drift` | PSI по датчикам |
 | `GET /model` | версия модели и параметры |
-| `GET /demo/step` | окно от симулятора и его диагноз (для панели) |
+| `GET /demo/stream` | непрерывный поток для панели: каждый вызов сдвигает окно на 1,2 с |
+| `GET /demo/step` | одно независимое окно от симулятора и его диагноз |
 
 Пример запроса: `python scripts/client_example.py --fault misfire --severity 0.8`.
 
@@ -230,7 +231,7 @@ kubectl apply -f deploy/k8s/       # Deployment, Service, HPA, PDB
 ```
 src/engine_diag/      симулятор, модели, обучение, оптимизация, вывод, дрейф, API
 scripts/              шаги конвейера и анализа
-tests/                27 тестов: симулятор, дрейф, API, порог качества
+tests/                34 теста: симулятор, поток, дрейф, API, порог качества
 models/               модели ONNX, нормализация, эталон дрейфа
 reports/              результаты в JSON и рисунки
 deploy/               манифесты Kubernetes, конфигурация Prometheus

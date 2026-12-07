@@ -70,6 +70,16 @@ def test_demo_step_and_validation(client):
     assert client.get("/demo/step", params={"engine": "rocket"}).status_code == 422
 
 
+def test_demo_stream_is_continuous(client):
+    params = {"session": "t1", "engine": "petrol_na", "regime": "highway", "fault": "normal"}
+    first = client.get("/demo/stream", params=params).json()
+    second = client.get("/demo/stream", params=params).json()
+    assert len(first["window"]) == C.WINDOW
+    assert second["window"][:-12] == first["window"][12:]
+    assert second["stream_seconds"] > first["stream_seconds"]
+    assert client.get("/demo/stream", params={"session": "bad id!"}).status_code == 422
+
+
 def test_metrics_exposed(client):
     client.get("/demo/step")
     text = client.get("/metrics").text

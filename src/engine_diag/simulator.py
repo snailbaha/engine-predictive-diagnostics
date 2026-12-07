@@ -52,6 +52,8 @@ def simulate(
     fault: np.ndarray,
     severity: np.ndarray,
     rng: np.random.Generator,
+    length: int = WINDOW,
+    nominal: bool = False,
 ) -> np.ndarray:
     """Смоделировать пакет окон.
 
@@ -60,7 +62,7 @@ def simulate(
     в физических единицах, float32.
     """
     b = engine.shape[0]
-    steps = BURN_IN + WINDOW
+    steps = BURN_IN + length   # length > WINDOW даёт непрерывную запись для потокового демо
     idle = _spec_array(engine, "idle_rpm")
     max_rpm = _spec_array(engine, "max_rpm")
     disp = _spec_array(engine, "displacement_l")
@@ -92,8 +94,17 @@ def simulate(
     # индивидуальные особенности экземпляра: долговременная адаптация смеси и смещение датчика MAP
     trim_bias = rng.normal(0, 2.5, b)
     map_offset = rng.normal(0, 1.5, b)
+    if nominal:
+        # типовой экземпляр: параметры ровно по паспорту, без разброса между автомобилями.
+        # Случайные числа выше всё равно израсходованы, поэтому обычный режим не меняется.
+        t_set = _spec_array(engine, "thermostat_c")
+        oil_base = _spec_array(engine, "oil_base_bar")
+        oil_gain = _spec_array(engine, "oil_gain_bar_per_krpm")
+        trim_bias = np.zeros(b)
+        map_offset = np.zeros(b)
+        temp = np.where(warmup | f_heat | f_thermo, temp, t_set)
 
-    out = np.empty((b, N_SENSORS, WINDOW), dtype=np.float32)
+    out = np.empty((b, N_SENSORS, length), dtype=np.float32)
 
     for step in range(steps):
         # --- водитель: кусочно-постоянная цель дросселя ----------------------
@@ -185,8 +196,10 @@ def simulate_one(
     fault: str = "normal",
     severity: float = 0.7,
     seed: int | None = None,
+    length: int = WINDOW,
+    nominal: bool = False,
 ) -> np.ndarray:
-    """Одно окно (WINDOW, N_SENSORS) — удобно для демо и API."""
+    """Одна запись (length, N_SENSORS): окно по умолчанию или длинная непрерывная запись."""
     rng = np.random.default_rng(seed)
     fault_id = UNKNOWN_ID if fault == UNKNOWN_FAULT else FAULT_IDS[fault]
     x = simulate(
@@ -195,5 +208,7 @@ def simulate_one(
         np.array([fault_id]),
         np.array([severity]),
         rng,
+        length=length,
+        nominal=nominal,
     )
     return x[0].T.copy()

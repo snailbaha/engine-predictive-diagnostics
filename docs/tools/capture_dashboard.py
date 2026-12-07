@@ -50,7 +50,7 @@ def main() -> None:
             frames.append(Image.open(png).convert("RGB"))
         frames[1].save(IMG / "dashboard.png", optimize=True)
         small = [f.resize((1280, int(1280 * SIZE[1] / SIZE[0])), Image.LANCZOS) for f in frames]
-        palette = [f.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE) for f in small]
+        palette = [f.quantize(colors=256,method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE) for f in small]
         palette[0].save(IMG / "dashboard.gif", save_all=True, append_images=palette[1:], duration=2200, loop=0,
                         optimize=True)
     finally:

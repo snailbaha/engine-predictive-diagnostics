@@ -31,6 +31,7 @@ from ..config import CLASSES, ENGINES, N_SENSORS, REGIMES, ROOT, UNKNOWN_FAULT, 
 from ..drift import DriftMonitor
 from ..inference import DiagnosticEngine
 from ..simulator import simulate_one
+from ..stream import StreamRegistry
 
 STATIC = Path(__file__).parent / "static"
 MAX_BATCH = 256
@@ -72,6 +73,7 @@ def create_app(models_dir: Path | None = None, classifier: str | None = None,
     m_info = Gauge("diag_model_info", "Версия модели", ["version", "classifier"], registry=registry)
 
     state: dict = {}
+    streams = StreamRegistry()
     process = psutil.Process()
 
     @asynccontextmanager
@@ -169,6 +171,20 @@ def create_app(models_dir: Path | None = None, classifier: str | None = None,
         window = simulate_one(engine, regime, fault, severity)
         result = _predict(window[None])[0]
         return {"window": np.round(window, 3).tolist(), "result": result}
+
+    @app.get("/demo/stream")
+    def demo_stream(
+        session: str = Query("default", min_length=1, max_length=64, pattern="^[A-Za-z0-9_-]+$"),
+        engine: str = Query("petrol_na", pattern="^(" + "|".join(ENGINES) + ")$"),
+        regime: str = Query("city", pattern="^(" + "|".join(REGIMES) + ")$"),
+        fault: str = Query("normal", pattern="^(" + "|".join([*CLASSES, UNKNOWN_FAULT]) + ")$"),
+        severity: float = Query(0.7, ge=0.0, le=1.0),
+    ):
+        """Демо: непрерывный поток. Каждый вызов сдвигает окно на 1,2 с по одной записи."""
+        stream = streams.get(session)
+        window = stream.advance(engine, regime, fault, severity)
+        result = _predict(window[None])[0]
+        return {"window": np.round(window, 3).tolist(), "result": result, "stream_seconds": round(stream.seconds, 1)}
 
     @app.get("/", include_in_schema=False)
     def dashboard():
