@@ -1,8 +1,48 @@
-# Предиктивная диагностика двигателя по данным OBD-II/CAN на Edge-устройстве
+<h1 align="center">Предиктивная диагностика двигателя<br>по данным OBD-II/CAN на Edge-устройстве</h1>
 
-Проект по дисциплине «Инженерия компьютерных систем на основе искусственного интеллекта».
-Сервис принимает окно телеметрии двигателя (128 отсчётов × 8 датчиков, 10 Гц) и возвращает диагноз:
-исправен, один из четырёх типов неисправности или «неизвестная аномалия», вместе с вкладом каждого датчика.
+<p align="center">
+  <a href="https://github.com/snailbaha/engine-predictive-diagnostics/actions/workflows/ci.yml"><img src="https://github.com/snailbaha/engine-predictive-diagnostics/actions/workflows/ci.yml/badge.svg" alt="CI/CD"></a>
+  <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/ONNX%20Runtime-INT8-005CED?logo=onnx&logoColor=white" alt="ONNX Runtime INT8">
+  <img src="https://img.shields.io/badge/FastAPI-REST-009688?logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/Kubernetes-kind%20in%20CI-326CE5?logo=kubernetes&logoColor=white" alt="Kubernetes">
+</p>
+
+<p align="center">
+  <b>20 КБ</b> модель · <b>0,04 мс</b> на окно на одном ядре CPU · <b>92,1 %</b> точность · в <b>12 раз</b> быстрее исходной модели PyTorch
+</p>
+
+![Веб-панель сервиса](docs/img/dashboard.png)
+
+Проект по дисциплине «Инженерия компьютерных систем на основе искусственного интеллекта» (ТУИТ, 2026).
+
+## Проблема
+
+Штатная диагностика автомобиля работает по фиксированным порогам: индикатор Check Engine загорается, когда неисправность уже развилась. К этому моменту перегрев или масляное голодание уже могут повредить двигатель. При этом через разъём OBD-II непрерывно идёт телеметрия, по которой деградацию видно заранее — как нарушение связей между датчиками, а не выход одного из них за порог.
+
+Отправлять телеметрию в облако плохо: связь в движении нестабильна, реакция нужна сразу, а данные раскрывают маршруты и стиль вождения. Поэтому модель должна работать на бортовом устройстве без GPU.
+
+## Решение
+
+Сервис принимает окно телеметрии (128 отсчётов × 8 датчиков, 10 Гц) и возвращает диагноз: исправен, один из четырёх типов неисправности или «неизвестная аномалия» — вместе с вкладом каждого датчика.
+
+- **Классификатор** (1D-свёрточная сеть, 8 тыс. параметров, INT8) определяет перегрев, низкое давление масла, утечку во впуске и пропуски зажигания.
+- **Автоэнкодер** обучен только на исправных окнах и ловит неисправности, которых не было в обучении.
+- **Мониторинг** отдаёт метрики Prometheus и следит за дрейфом входных данных (PSI).
+
+![Архитектура](reports/figures/arch_system.png)
+
+## Документы
+
+| Этап | Документ |
+|---|---|
+| 1. Предложение | [PDF](docs/01_Proposal.pdf) · [DOCX](docs/01_Proposal.docx) |
+| 2. Обзор литературы | [PDF](docs/02_Literature_Review.pdf) · [DOCX](docs/02_Literature_Review.docx) |
+| 3. Проектная документация | [PDF](docs/03_System_Design.pdf) · [DOCX](docs/03_System_Design.docx) |
+| 6. Итоговый отчёт | [PDF](docs/04_Final_Report.pdf) · [DOCX](docs/04_Final_Report.docx) |
+| 7. Презентация | [PDF](docs/05_Presentation.pdf) · [PPTX](docs/05_Presentation.pptx) |
+| Демонстрация и защита | [сценарий демо](docs/DEMO.md) · [вопросы и ответы](docs/QA.md) |
 
 ## Результаты
 
@@ -15,7 +55,17 @@
 
 Измерено на AMD Ryzen 5 5500U; бортовое устройство эмулируется привязкой процесса к одному ядру.
 Данные синтетические (собственный симулятор), поэтому цифры точности относятся к симулятору, а не к реальному автомобилю.
-Полные результаты — в `reports/*.json` и в `docs/04_Final_Report.pdf`.
+Полные результаты — в `reports/*.json` и в [итоговом отчёте](docs/04_Final_Report.pdf).
+
+| Оптимизация | Безопасность |
+|---|---|
+| ![Варианты модели](reports/figures/bench_edge.png) | ![Атаки](reports/figures/adversarial.png) |
+| Переход на ONNX Runtime и уменьшение сети дали ускорение в 12 раз | Подмена показаний на 0,1σ роняет точность с 92 до 36 %; обучение на PGD-примерах поднимает её до 78 % |
+
+| Справедливость | Roofline |
+|---|---|
+| ![Справедливость](reports/figures/fairness.png) | ![Roofline](reports/figures/roofline.png) |
+| Для дизеля (15 % обучения) точность ниже на 2,7 п. п.; перевзвешивание сокращает разрыв до 1,7 | Модели ограничены вычислениями, а не памятью; малая сеть на одном окне берёт 16–19 % потолка ядра |
 
 ## Быстрый старт
 
@@ -24,7 +74,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m pip install --no-deps -e .
 
-# сервис и веб-панель: http://localhost:8000 (описание API: /docs)
+# сервис и веб-панель: http://localhost:8000 (описание API: /docs); в Windows то же делает run_demo.bat
 .\.venv\Scripts\python.exe -m uvicorn engine_diag.api.app:app --port 8000
 
 # тесты, включая порог качества модели
