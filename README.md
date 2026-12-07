@@ -62,7 +62,7 @@ docker compose up --build          # сервис (1 CPU, 512 МБ) + Prometheus
 kubectl apply -f deploy/k8s/       # Deployment, Service, HPA, PDB
 ```
 
-В `deploy/k8s/deployment.yaml` нужно заменить `OWNER` в имени образа на свой аккаунт GitHub.
+Образ публикуется конвейером CI в `ghcr.io/snailbaha/engine-diag` при создании тега `v*`.
 
 ## API
 
