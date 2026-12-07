@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+  html, body { margin:0; }
+  body { width:1280px; height:400px; overflow:hidden; color:#eaf0f6; font-family:"Segoe UI",Arial,sans-serif;
+         background:
+           radial-gradient(700px 380px at 8% 0%, rgba(94,166,255,.20), transparent 62%),
+           radial-gradient(640px 360px at 100% 100%, rgba(245,158,11,.20), transparent 62%), #080b10; }
+  .in { padding:44px 56px; display:grid; grid-template-columns:1fr 440px; gap:36px; height:400px; box-sizing:border-box; align-items:center; }
+  .tag { display:inline-flex; align-items:center; gap:10px; font-size:14px; font-weight:650; letter-spacing:.12em; color:#f59e0b; text-transform:uppercase; }
+  .logo { width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,#fbbf24,#d97706); display:grid; place-items:center; }
+  h1 { font-size:46px; line-height:1.1; margin:16px 0 14px; font-weight:740; letter-spacing:-.015em; }
+  p { margin:0; font-size:19px; color:#9aa8b8; line-height:1.4; max-width:640px; }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .s { background:rgba(16,22,30,.86); border:1px solid #223041; border-radius:16px; padding:18px 20px; }
+  .s b { display:block; font-size:36px; font-weight:740; color:#f59e0b; line-height:1.1; }
+  .s span { font-size:14.5px; color:#9aa8b8; }
+</style></head>
+<body><div class="in">
+  <div>
+    <div class="tag"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1203" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h3l2-3h6v3h3l2 3v5h-3l-2 2H9l-2-2H4z"/><path d="M9 4h6M12 4v3M2 12v4"/></svg></span>Edge AI · OBD-II / CAN</div>
+    <h1>Предиктивная диагностика двигателя</h1>
+    <p>Модель на бортовом процессоре определяет неисправность по телеметрии датчиков раньше, чем загорится Check Engine</p>
+  </div>
+  <div class="stats">
+    <div class="s"><b>0,04 мс</b><span>на окно, одно ядро CPU</span></div>
+    <div class="s"><b>20 КБ</b><span>размер модели INT8</span></div>
+    <div class="s"><b>92,1 %</b><span>точность на тесте</span></div>
+    <div class="s"><b>×12</b><span>быстрее модели PyTorch</span></div>
+  </div>
+</div></body></html>
