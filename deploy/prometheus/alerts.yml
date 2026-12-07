@@ -1,0 +1,43 @@
+groups:
+  - name: engine-diag
+    rules:
+      - alert: InputDataDrift
+        expr: max(diag_drift_psi) > 0.25
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Значимый дрейф входных данных (PSI > 0,25)"
+          description: "Распределение показаний датчика {{ $labels.sensor }} отличается от обучающего. Проверить датчик или переобучить модель."
+
+      - alert: HighInferenceLatency
+        expr: histogram_quantile(0.99, sum(rate(diag_http_request_seconds_bucket{path="/predict"}[5m])) by (le)) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "p99 задержки /predict выше 50 мс"
+
+      - alert: AnomalyRateSpike
+        expr: rate(diag_anomalies_total[10m]) / rate(diag_inference_seconds_count[10m]) > 0.5
+        for: 10m
+        labels:
+          severity: info
+        annotations:
+          summary: "Более половины окон помечены как аномальные"
+
+      - alert: HighErrorRate
+        expr: sum(rate(diag_http_requests_total{status=~"5.."}[5m])) / sum(rate(diag_http_requests_total[5m])) > 0.01
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Доля ошибок 5xx выше 1 %"
+
+      - alert: MemoryNearLimit
+        expr: diag_process_memory_mb > 400
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Память процесса приближается к лимиту контейнера (512 МБ)"

@@ -1,0 +1,30 @@
+# Локальный запуск: сервис в профиле Edge (1 ядро, 512 МБ) + Prometheus.
+#   docker compose up --build
+#   панель:      http://localhost:8000
+#   Prometheus:  http://localhost:9090
+services:
+  api:
+    build: .
+    image: engine-diag:1.0.0
+    ports:
+      - "8000:8000"
+    environment:
+      CLASSIFIER: student_int8.onnx
+      ORT_THREADS: "1"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    read_only: true
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./deploy/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deploy/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+    depends_on:
+      - api

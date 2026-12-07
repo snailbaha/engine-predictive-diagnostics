@@ -1,0 +1,93 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      retrain:
+        description: "Переобучить модели перед сборкой"
+        type: boolean
+        default: false
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/engine-diag
+
+jobs:
+  test:
+    name: Линтер, тесты и контроль качества модели
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Установка зависимостей
+        run: |
+          pip install -r requirements-dev.txt
+          pip install --no-deps -e .
+      - name: Ruff
+        run: ruff check src scripts tests
+      - name: Переобучение (по запросу)
+        if: ${{ inputs.retrain }}
+        run: python scripts/run_pipeline.py --stage train
+      - name: Тесты и порог качества
+        run: pytest --junitxml=pytest.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: |
+            pytest.xml
+            reports/*.json
+
+  image:
+    name: Сборка и проверка образа
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Сборка
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: ${{ env.IMAGE }}:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Дымовой тест контейнера (профиль Edge)
+        run: |
+          docker run -d --name diag --cpus 1 --memory 512m -p 8000:8000 ${{ env.IMAGE }}:ci
+          for i in $(seq 1 30); do curl -fs http://localhost:8000/ready && break; sleep 1; done
+          curl -fs "http://localhost:8000/demo/step?fault=overheating&severity=1" | grep -q '"fault":"overheating"'
+          curl -fs http://localhost:8000/metrics | grep -q diag_predictions_total
+          docker logs diag
+      - name: Вход в GHCR
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Публикация образа
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          docker tag ${{ env.IMAGE }}:ci ${{ env.IMAGE }}:${GITHUB_REF_NAME#v}
+          docker push ${{ env.IMAGE }}:${GITHUB_REF_NAME#v}
+
+  manifests:
+    name: Проверка манифестов Kubernetes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: kubeconform
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz | tar xz
+          ./kubeconform -strict -summary deploy/k8s/
