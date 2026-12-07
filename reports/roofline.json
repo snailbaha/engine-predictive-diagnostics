@@ -1,0 +1,184 @@
+{
+  "peak_gflops_1_core": 106.29581112924892,
+  "peak_gflops_6_cores": 339.6090178980974,
+  "memory_bandwidth_gb_s": 24.558556156730862,
+  "ridge_point_ai": 4.328259790635778,
+  "models": {
+    "baseline_fp32": {
+      "label": "ONNX FP32",
+      "layers": [
+        {
+          "layer": "conv1",
+          "flops": 655360,
+          "bytes": 47104,
+          "ai": 13.91304347826087
+        },
+        {
+          "layer": "conv2",
+          "flops": 5242880,
+          "bytes": 212992,
+          "ai": 24.615384615384617
+        },
+        {
+          "layer": "conv3",
+          "flops": 4718592,
+          "bytes": 335872,
+          "ai": 14.048780487804878
+        },
+        {
+          "layer": "linear",
+          "flops": 1920,
+          "bytes": 4628,
+          "ai": 0.41486603284356094
+        }
+      ],
+      "flops_per_window": 10618752,
+      "bytes_per_window": 600596,
+      "ai": 17.68035751153854,
+      "runs": {
+        "1": {
+          "latency_ms": 0.1437270666938275,
+          "achieved_gops": 73.88136587119281,
+          "share_of_peak": 0.6950543496145656
+        },
+        "128": {
+          "latency_ms": 17.640748667375497,
+          "achieved_gops": 77.0488986396412,
+          "share_of_peak": 0.7248535743892547
+        }
+      }
+    },
+    "baseline_int8": {
+      "label": "ONNX INT8",
+      "layers": [
+        {
+          "layer": "conv1",
+          "flops": 655360,
+          "bytes": 11776,
+          "ai": 55.65217391304348
+        },
+        {
+          "layer": "conv2",
+          "flops": 5242880,
+          "bytes": 53248,
+          "ai": 98.46153846153847
+        },
+        {
+          "layer": "conv3",
+          "flops": 4718592,
+          "bytes": 83968,
+          "ai": 56.19512195121951
+        },
+        {
+          "layer": "linear",
+          "flops": 1920,
+          "bytes": 1157,
+          "ai": 1.6594641313742438
+        }
+      ],
+      "flops_per_window": 10618752,
+      "bytes_per_window": 150149,
+      "ai": 70.72143004615415,
+      "runs": {
+        "1": {
+          "latency_ms": 0.13377893331926316,
+          "achieved_gops": 79.37536753009063,
+          "share_of_peak": 0.7467403154163361
+        },
+        "128": {
+          "latency_ms": 13.953835333231837,
+          "achieved_gops": 97.40692960328899,
+          "share_of_peak": 0.9163759942040273
+        }
+      }
+    },
+    "student_fp32": {
+      "label": "Дистилл. FP32",
+      "layers": [
+        {
+          "layer": "conv1",
+          "flops": 163840,
+          "bytes": 14848,
+          "ai": 11.03448275862069
+        },
+        {
+          "layer": "conv2",
+          "flops": 327680,
+          "bytes": 22528,
+          "ai": 14.545454545454545
+        },
+        {
+          "layer": "conv3",
+          "flops": 294912,
+          "bytes": 28672,
+          "ai": 10.285714285714286
+        },
+        {
+          "layer": "linear",
+          "flops": 480,
+          "bytes": 1172,
+          "ai": 0.40955631399317405
+        }
+      ],
+      "flops_per_window": 786912,
+      "bytes_per_window": 67220,
+      "ai": 11.706515917881584,
+      "runs": {
+        "1": {
+          "latency_ms": 0.04546886666988333,
+          "achieved_gops": 17.30661126245351,
+          "share_of_peak": 0.16281555292343344
+        },
+        "128": {
+          "latency_ms": 2.7048573332528276,
+          "achieved_gops": 37.23846532004322,
+          "share_of_peak": 0.35032862466013476
+        }
+      }
+    },
+    "student_int8": {
+      "label": "Дистилл. INT8",
+      "layers": [
+        {
+          "layer": "conv1",
+          "flops": 163840,
+          "bytes": 3712,
+          "ai": 44.13793103448276
+        },
+        {
+          "layer": "conv2",
+          "flops": 327680,
+          "bytes": 5632,
+          "ai": 58.18181818181818
+        },
+        {
+          "layer": "conv3",
+          "flops": 294912,
+          "bytes": 7168,
+          "ai": 41.142857142857146
+        },
+        {
+          "layer": "linear",
+          "flops": 480,
+          "bytes": 293,
+          "ai": 1.6382252559726962
+        }
+      ],
+      "flops_per_window": 786912,
+      "bytes_per_window": 16805,
+      "ai": 46.826063671526335,
+      "runs": {
+        "1": {
+          "latency_ms": 0.03982993331737816,
+          "achieved_gops": 19.756799333044906,
+          "share_of_peak": 0.18586620792631142
+        },
+        "128": {
+          "latency_ms": 1.5429226666068039,
+          "achieved_gops": 65.281778652921,
+          "share_of_peak": 0.6141519403200426
+        }
+      }
+    }
+  }
+}

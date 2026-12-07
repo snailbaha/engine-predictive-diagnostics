@@ -1,0 +1,593 @@
+{
+  "phase_windows": 600,
+  "thresholds": {
+    "warning": 0.1,
+    "alert": 0.25
+  },
+  "phases": {
+    "reference": {
+      "accuracy": 0.9366666666666666,
+      "psi_max_at_end": 0.0448,
+      "status_at_end": "ok"
+    },
+    "sensor_miscalibration": {
+      "accuracy": 0.9016666666666666,
+      "psi_max_at_end": 0.959,
+      "status_at_end": "alert"
+    },
+    "fleet_shift": {
+      "accuracy": 0.945,
+      "psi_max_at_end": 8.2831,
+      "status_at_end": "alert"
+    }
+  },
+  "timeline": [
+    {
+      "window": 50,
+      "psi": {},
+      "psi_max": null,
+      "status": "collecting",
+      "accuracy_last_300": 0.98
+    },
+    {
+      "window": 100,
+      "psi": {
+        "rpm": 0.0402,
+        "engine_load": 0.1101,
+        "throttle": 0.0968,
+        "coolant_temp": 0.0935,
+        "oil_pressure": 0.1323,
+        "map": 0.0784,
+        "maf": 0.0623,
+        "fuel_trim": 0.1231
+      },
+      "psi_max": 0.1323,
+      "status": "warning",
+      "accuracy_last_300": 0.93
+    },
+    {
+      "window": 150,
+      "psi": {
+        "rpm": 0.0312,
+        "engine_load": 0.0588,
+        "throttle": 0.0496,
+        "coolant_temp": 0.1073,
+        "oil_pressure": 0.1146,
+        "map": 0.0699,
+        "maf": 0.0406,
+        "fuel_trim": 0.0959
+      },
+      "psi_max": 0.1146,
+      "status": "warning",
+      "accuracy_last_300": 0.9533333333333334
+    },
+    {
+      "window": 200,
+      "psi": {
+        "rpm": 0.0474,
+        "engine_load": 0.0467,
+        "throttle": 0.0455,
+        "coolant_temp": 0.0858,
+        "oil_pressure": 0.0652,
+        "map": 0.0449,
+        "maf": 0.0553,
+        "fuel_trim": 0.0513
+      },
+      "psi_max": 0.0858,
+      "status": "ok",
+      "accuracy_last_300": 0.955
+    },
+    {
+      "window": 250,
+      "psi": {
+        "rpm": 0.0345,
+        "engine_load": 0.0364,
+        "throttle": 0.0431,
+        "coolant_temp": 0.0421,
+        "oil_pressure": 0.0453,
+        "map": 0.0522,
+        "maf": 0.0297,
+        "fuel_trim": 0.0488
+      },
+      "psi_max": 0.0522,
+      "status": "ok",
+      "accuracy_last_300": 0.952
+    },
+    {
+      "window": 300,
+      "psi": {
+        "rpm": 0.036,
+        "engine_load": 0.0364,
+        "throttle": 0.042,
+        "coolant_temp": 0.0264,
+        "oil_pressure": 0.0591,
+        "map": 0.055,
+        "maf": 0.0402,
+        "fuel_trim": 0.0375
+      },
+      "psi_max": 0.0591,
+      "status": "ok",
+      "accuracy_last_300": 0.9433333333333334
+    },
+    {
+      "window": 350,
+      "psi": {
+        "rpm": 0.0431,
+        "engine_load": 0.0364,
+        "throttle": 0.0361,
+        "coolant_temp": 0.0159,
+        "oil_pressure": 0.065,
+        "map": 0.0472,
+        "maf": 0.0525,
+        "fuel_trim": 0.0162
+      },
+      "psi_max": 0.065,
+      "status": "ok",
+      "accuracy_last_300": 0.94
+    },
+    {
+      "window": 400,
+      "psi": {
+        "rpm": 0.0286,
+        "engine_load": 0.0186,
+        "throttle": 0.0274,
+        "coolant_temp": 0.0202,
+        "oil_pressure": 0.0517,
+        "map": 0.0314,
+        "maf": 0.0481,
+        "fuel_trim": 0.016
+      },
+      "psi_max": 0.0517,
+      "status": "ok",
+      "accuracy_last_300": 0.9533333333333334
+    },
+    {
+      "window": 450,
+      "psi": {
+        "rpm": 0.0354,
+        "engine_load": 0.015,
+        "throttle": 0.0229,
+        "coolant_temp": 0.0393,
+        "oil_pressure": 0.0445,
+        "map": 0.0264,
+        "maf": 0.0427,
+        "fuel_trim": 0.0182
+      },
+      "psi_max": 0.0445,
+      "status": "ok",
+      "accuracy_last_300": 0.9366666666666666
+    },
+    {
+      "window": 500,
+      "psi": {
+        "rpm": 0.0255,
+        "engine_load": 0.0141,
+        "throttle": 0.0144,
+        "coolant_temp": 0.0569,
+        "oil_pressure": 0.04,
+        "map": 0.0133,
+        "maf": 0.0435,
+        "fuel_trim": 0.024
+      },
+      "psi_max": 0.0569,
+      "status": "ok",
+      "accuracy_last_300": 0.9266666666666666
+    },
+    {
+      "window": 550,
+      "psi": {
+        "rpm": 0.0187,
+        "engine_load": 0.0135,
+        "throttle": 0.0109,
+        "coolant_temp": 0.042,
+        "oil_pressure": 0.0371,
+        "map": 0.031,
+        "maf": 0.0441,
+        "fuel_trim": 0.0328
+      },
+      "psi_max": 0.0441,
+      "status": "ok",
+      "accuracy_last_300": 0.9266666666666666
+    },
+    {
+      "window": 600,
+      "psi": {
+        "rpm": 0.0125,
+        "engine_load": 0.0288,
+        "throttle": 0.0319,
+        "coolant_temp": 0.0448,
+        "oil_pressure": 0.0314,
+        "map": 0.0255,
+        "maf": 0.0269,
+        "fuel_trim": 0.0376
+      },
+      "psi_max": 0.0448,
+      "status": "ok",
+      "accuracy_last_300": 0.93
+    },
+    {
+      "window": 650,
+      "psi": {
+        "rpm": 0.0091,
+        "engine_load": 0.0194,
+        "throttle": 0.0228,
+        "coolant_temp": 0.0646,
+        "oil_pressure": 0.0282,
+        "map": 0.0374,
+        "maf": 0.0421,
+        "fuel_trim": 0.0268
+      },
+      "psi_max": 0.0646,
+      "status": "ok",
+      "accuracy_last_300": 0.9233333333333333
+    },
+    {
+      "window": 700,
+      "psi": {
+        "rpm": 0.0108,
+        "engine_load": 0.0295,
+        "throttle": 0.0297,
+        "coolant_temp": 0.1587,
+        "oil_pressure": 0.0343,
+        "map": 0.0364,
+        "maf": 0.0664,
+        "fuel_trim": 0.0261
+      },
+      "psi_max": 0.1587,
+      "status": "warning",
+      "accuracy_last_300": 0.9233333333333333
+    },
+    {
+      "window": 750,
+      "psi": {
+        "rpm": 0.0233,
+        "engine_load": 0.0449,
+        "throttle": 0.0397,
+        "coolant_temp": 0.2832,
+        "oil_pressure": 0.0321,
+        "map": 0.0521,
+        "maf": 0.082,
+        "fuel_trim": 0.016
+      },
+      "psi_max": 0.2832,
+      "status": "alert",
+      "accuracy_last_300": 0.9233333333333333
+    },
+    {
+      "window": 800,
+      "psi": {
+        "rpm": 0.0244,
+        "engine_load": 0.0405,
+        "throttle": 0.0308,
+        "coolant_temp": 0.4778,
+        "oil_pressure": 0.0148,
+        "map": 0.0218,
+        "maf": 0.0872,
+        "fuel_trim": 0.0134
+      },
+      "psi_max": 0.4778,
+      "status": "alert",
+      "accuracy_last_300": 0.91
+    },
+    {
+      "window": 850,
+      "psi": {
+        "rpm": 0.0367,
+        "engine_load": 0.0475,
+        "throttle": 0.0359,
+        "coolant_temp": 0.6928,
+        "oil_pressure": 0.0146,
+        "map": 0.0107,
+        "maf": 0.1292,
+        "fuel_trim": 0.0133
+      },
+      "psi_max": 0.6928,
+      "status": "alert",
+      "accuracy_last_300": 0.9
+    },
+    {
+      "window": 900,
+      "psi": {
+        "rpm": 0.0474,
+        "engine_load": 0.018,
+        "throttle": 0.0179,
+        "coolant_temp": 1.8214,
+        "oil_pressure": 0.0149,
+        "map": 0.0251,
+        "maf": 0.1603,
+        "fuel_trim": 0.0235
+      },
+      "psi_max": 1.8214,
+      "status": "alert",
+      "accuracy_last_300": 0.8966666666666666
+    },
+    {
+      "window": 950,
+      "psi": {
+        "rpm": 0.0365,
+        "engine_load": 0.0317,
+        "throttle": 0.0205,
+        "coolant_temp": 2.2316,
+        "oil_pressure": 0.0191,
+        "map": 0.0334,
+        "maf": 0.1374,
+        "fuel_trim": 0.0391
+      },
+      "psi_max": 2.2316,
+      "status": "alert",
+      "accuracy_last_300": 0.8933333333333333
+    },
+    {
+      "window": 1000,
+      "psi": {
+        "rpm": 0.029,
+        "engine_load": 0.0281,
+        "throttle": 0.0223,
+        "coolant_temp": 2.1362,
+        "oil_pressure": 0.0439,
+        "map": 0.027,
+        "maf": 0.1341,
+        "fuel_trim": 0.0369
+      },
+      "psi_max": 2.1362,
+      "status": "alert",
+      "accuracy_last_300": 0.8733333333333333
+    },
+    {
+      "window": 1050,
+      "psi": {
+        "rpm": 0.0196,
+        "engine_load": 0.04,
+        "throttle": 0.0261,
+        "coolant_temp": 1.67,
+        "oil_pressure": 0.0471,
+        "map": 0.029,
+        "maf": 0.1202,
+        "fuel_trim": 0.0491
+      },
+      "psi_max": 1.67,
+      "status": "alert",
+      "accuracy_last_300": 0.88
+    },
+    {
+      "window": 1100,
+      "psi": {
+        "rpm": 0.0154,
+        "engine_load": 0.039,
+        "throttle": 0.0341,
+        "coolant_temp": 1.1623,
+        "oil_pressure": 0.0373,
+        "map": 0.0491,
+        "maf": 0.069,
+        "fuel_trim": 0.0359
+      },
+      "psi_max": 1.1623,
+      "status": "alert",
+      "accuracy_last_300": 0.9033333333333333
+    },
+    {
+      "window": 1150,
+      "psi": {
+        "rpm": 0.0107,
+        "engine_load": 0.0253,
+        "throttle": 0.0251,
+        "coolant_temp": 1.0663,
+        "oil_pressure": 0.0196,
+        "map": 0.0424,
+        "maf": 0.0738,
+        "fuel_trim": 0.0343
+      },
+      "psi_max": 1.0663,
+      "status": "alert",
+      "accuracy_last_300": 0.9166666666666666
+    },
+    {
+      "window": 1200,
+      "psi": {
+        "rpm": 0.0129,
+        "engine_load": 0.0303,
+        "throttle": 0.0299,
+        "coolant_temp": 0.959,
+        "oil_pressure": 0.0186,
+        "map": 0.014,
+        "maf": 0.0699,
+        "fuel_trim": 0.0358
+      },
+      "psi_max": 0.959,
+      "status": "alert",
+      "accuracy_last_300": 0.9066666666666666
+    },
+    {
+      "window": 1250,
+      "psi": {
+        "rpm": 0.0557,
+        "engine_load": 0.1006,
+        "throttle": 0.1041,
+        "coolant_temp": 0.365,
+        "oil_pressure": 0.1025,
+        "map": 0.2146,
+        "maf": 0.2003,
+        "fuel_trim": 0.0583
+      },
+      "psi_max": 0.365,
+      "status": "alert",
+      "accuracy_last_300": 0.9066666666666666
+    },
+    {
+      "window": 1300,
+      "psi": {
+        "rpm": 0.1989,
+        "engine_load": 0.2599,
+        "throttle": 0.2613,
+        "coolant_temp": 0.1728,
+        "oil_pressure": 0.3282,
+        "map": 0.6064,
+        "maf": 0.5725,
+        "fuel_trim": 0.1063
+      },
+      "psi_max": 0.6064,
+      "status": "alert",
+      "accuracy_last_300": 0.9266666666666666
+    },
+    {
+      "window": 1350,
+      "psi": {
+        "rpm": 0.4754,
+        "engine_load": 0.4783,
+        "throttle": 0.4857,
+        "coolant_temp": 0.1553,
+        "oil_pressure": 0.5672,
+        "map": 1.1474,
+        "maf": 1.1548,
+        "fuel_trim": 0.1814
+      },
+      "psi_max": 1.1548,
+      "status": "alert",
+      "accuracy_last_300": 0.9333333333333333
+    },
+    {
+      "window": 1400,
+      "psi": {
+        "rpm": 0.7905,
+        "engine_load": 0.8385,
+        "throttle": 0.8464,
+        "coolant_temp": 0.2183,
+        "oil_pressure": 0.8037,
+        "map": 1.8489,
+        "maf": 1.9377,
+        "fuel_trim": 0.249
+      },
+      "psi_max": 1.9377,
+      "status": "alert",
+      "accuracy_last_300": 0.9366666666666666
+    },
+    {
+      "window": 1450,
+      "psi": {
+        "rpm": 1.5172,
+        "engine_load": 1.5151,
+        "throttle": 1.5166,
+        "coolant_temp": 0.3502,
+        "oil_pressure": 1.2436,
+        "map": 3.0521,
+        "maf": 3.1266,
+        "fuel_trim": 0.4212
+      },
+      "psi_max": 3.1266,
+      "status": "alert",
+      "accuracy_last_300": 0.93
+    },
+    {
+      "window": 1500,
+      "psi": {
+        "rpm": 4.3711,
+        "engine_load": 4.7205,
+        "throttle": 4.7155,
+        "coolant_temp": 1.0874,
+        "oil_pressure": 1.7745,
+        "map": 8.2831,
+        "maf": 8.2831,
+        "fuel_trim": 1.0595
+      },
+      "psi_max": 8.2831,
+      "status": "alert",
+      "accuracy_last_300": 0.95
+    },
+    {
+      "window": 1550,
+      "psi": {
+        "rpm": 4.3927,
+        "engine_load": 4.706,
+        "throttle": 4.7049,
+        "coolant_temp": 1.1411,
+        "oil_pressure": 1.7087,
+        "map": 8.2831,
+        "maf": 8.2831,
+        "fuel_trim": 1.0989
+      },
+      "psi_max": 8.2831,
+      "status": "alert",
+      "accuracy_last_300": 0.9533333333333334
+    },
+    {
+      "window": 1600,
+      "psi": {
+        "rpm": 4.4213,
+        "engine_load": 4.7062,
+        "throttle": 4.7113,
+        "coolant_temp": 1.1332,
+        "oil_pressure": 1.7835,
+        "map": 8.2831,
+        "maf": 8.2831,
+        "fuel_trim": 1.0986
+      },
+      "psi_max": 8.2831,
+      "status": "alert",
+      "accuracy_last_300": 0.9533333333333334
+    },
+    {
+      "window": 1650,
+      "psi": {
+        "rpm": 4.3987,
+        "engine_load": 4.7046,
+        "throttle": 4.7144,
+        "coolant_temp": 1.1611,
+        "oil_pressure": 1.7162,
+        "map": 8.2831,
+        "maf": 8.2831,
+        "fuel_trim": 1.0419
+      },
+      "psi_max": 8.2831,
+      "status": "alert",
+      "accuracy_last_300": 0.9466666666666667
+    },
+    {
+      "window": 1700,
+      "psi": {
+        "rpm": 4.781,
+        "engine_load": 4.7116,
+        "throttle": 4.7293,
+        "coolant_temp": 1.1993,
+        "oil_pressure": 1.6884,
+        "map": 8.2831,
+        "maf": 8.2831,
+        "fuel_trim": 1.0532
+      },
+      "psi_max": 8.2831,
+      "status": "alert",
+      "accuracy_last_300": 0.9433333333333334
+    },
+    {
+      "window": 1750,
+      "psi": {
+        "rpm": 4.7852,
+        "engine_load": 4.7164,
+        "throttle": 4.733,
+        "coolant_temp": 1.1833,
+        "oil_pressure": 1.6449,
+        "map": 8.2831,
+        "maf": 8.2831,
+        "fuel_trim": 1.0734
+      },
+      "psi_max": 8.2831,
+      "status": "alert",
+      "accuracy_last_300": 0.9466666666666667
+    },
+    {
+      "window": 1800,
+      "psi": {
+        "rpm": 4.7988,
+        "engine_load": 4.7274,
+        "throttle": 4.7531,
+        "coolant_temp": 1.2201,
+        "oil_pressure": 1.6934,
+        "map": 8.2831,
+        "maf": 8.2831,
+        "fuel_trim": 1.1261
+      },
+      "psi_max": 8.2831,
+      "status": "alert",
+      "accuracy_last_300": 0.94
+    }
+  ]
+}

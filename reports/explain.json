@@ -1,0 +1,149 @@
+{
+  "method": "Integrated Gradients (Captum), 64 \u0448\u0430\u0433\u0430, \u0431\u0430\u0437\u043e\u0432\u0430\u044f \u0442\u043e\u0447\u043a\u0430 \u2014 \u0441\u0440\u0435\u0434\u043d\u0438\u0435 \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u044f \u0434\u0430\u0442\u0447\u0438\u043a\u043e\u0432",
+  "n_per_class": 200,
+  "attribution_share": {
+    "normal": {
+      "rpm": 0.1012,
+      "engine_load": 0.1212,
+      "throttle": 0.1063,
+      "coolant_temp": 0.07,
+      "oil_pressure": 0.1026,
+      "map": 0.208,
+      "maf": 0.1237,
+      "fuel_trim": 0.167
+    },
+    "overheating": {
+      "rpm": 0.1102,
+      "engine_load": 0.065,
+      "throttle": 0.0766,
+      "coolant_temp": 0.2951,
+      "oil_pressure": 0.0527,
+      "map": 0.165,
+      "maf": 0.187,
+      "fuel_trim": 0.0484
+    },
+    "low_oil_pressure": {
+      "rpm": 0.1616,
+      "engine_load": 0.0698,
+      "throttle": 0.112,
+      "coolant_temp": 0.0623,
+      "oil_pressure": 0.1968,
+      "map": 0.1579,
+      "maf": 0.1847,
+      "fuel_trim": 0.0547
+    },
+    "intake_leak": {
+      "rpm": 0.0814,
+      "engine_load": 0.1321,
+      "throttle": 0.0881,
+      "coolant_temp": 0.0534,
+      "oil_pressure": 0.0647,
+      "map": 0.1912,
+      "maf": 0.1099,
+      "fuel_trim": 0.2791
+    },
+    "misfire": {
+      "rpm": 0.0819,
+      "engine_load": 0.1034,
+      "throttle": 0.0889,
+      "coolant_temp": 0.0716,
+      "oil_pressure": 0.0867,
+      "map": 0.1279,
+      "maf": 0.096,
+      "fuel_trim": 0.3435
+    }
+  },
+  "occlusion_recall_drop": {
+    "normal": {
+      "rpm": 0.5383,
+      "engine_load": 0.114,
+      "throttle": 0.0653,
+      "coolant_temp": 0.0323,
+      "oil_pressure": 0.411,
+      "map": 0.5049,
+      "maf": 0.5228,
+      "fuel_trim": -0.007
+    },
+    "overheating": {
+      "rpm": 0.206,
+      "engine_load": 0.0658,
+      "throttle": 0.2071,
+      "coolant_temp": 0.8855,
+      "oil_pressure": 0.0829,
+      "map": 0.145,
+      "maf": 0.2552,
+      "fuel_trim": 0.0214
+    },
+    "low_oil_pressure": {
+      "rpm": 0.1007,
+      "engine_load": -0.0394,
+      "throttle": 0.0141,
+      "coolant_temp": 0.0366,
+      "oil_pressure": 0.4947,
+      "map": 0.2352,
+      "maf": 0.1131,
+      "fuel_trim": 0.0096
+    },
+    "intake_leak": {
+      "rpm": 0.176,
+      "engine_load": 0.1172,
+      "throttle": 0.1506,
+      "coolant_temp": -0.0254,
+      "oil_pressure": 0.2009,
+      "map": 0.1647,
+      "maf": 0.3537,
+      "fuel_trim": 0.2095
+    },
+    "misfire": {
+      "rpm": 0.0333,
+      "engine_load": 0.0017,
+      "throttle": 0.0119,
+      "coolant_temp": 0.0006,
+      "oil_pressure": 0.0226,
+      "map": 0.009,
+      "maf": 0.1755,
+      "fuel_trim": 0.9983
+    }
+  },
+  "completeness_delta_mean": 0.01385415904223919,
+  "completeness_delta_max": 0.1907806396484375,
+  "spearman_ig_vs_occlusion": {
+    "overheating": 0.880952380952381,
+    "low_oil_pressure": 0.8095238095238096,
+    "intake_leak": 0.3333333333333334,
+    "misfire": 0.3333333333333334
+  },
+  "top_sensor": {
+    "overheating": {
+      "top_sensor": "coolant_temp",
+      "expected": [
+        "coolant_temp"
+      ],
+      "match": true
+    },
+    "low_oil_pressure": {
+      "top_sensor": "oil_pressure",
+      "expected": [
+        "oil_pressure"
+      ],
+      "match": true
+    },
+    "intake_leak": {
+      "top_sensor": "fuel_trim",
+      "expected": [
+        "fuel_trim",
+        "map"
+      ],
+      "match": true
+    },
+    "misfire": {
+      "top_sensor": "fuel_trim",
+      "expected": [
+        "fuel_trim",
+        "map",
+        "rpm"
+      ],
+      "match": true
+    }
+  }
+}

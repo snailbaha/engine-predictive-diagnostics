@@ -1,0 +1,61 @@
+{
+  "baseline_fp32": {
+    "file": "baseline_fp32.onnx",
+    "accuracy": 0.9245,
+    "macro_f1": 0.929008387458994,
+    "size_kb": 465.5,
+    "zipped_kb": 431.2,
+    "max_abs_logit_diff_vs_pytorch": 7.62939453125e-06,
+    "agreement_with_pytorch": 1.0
+  },
+  "baseline_int8": {
+    "file": "baseline_int8.onnx",
+    "accuracy": 0.9236666666666666,
+    "macro_f1": 0.9280154993230039,
+    "size_kb": 132.3,
+    "zipped_kb": 103.0,
+    "max_abs_logit_diff_vs_pytorch": 3.0469188690185547,
+    "agreement_with_pytorch": 0.999
+  },
+  "pruned_fp32": {
+    "file": "pruned_fp32.onnx",
+    "accuracy": 0.92875,
+    "macro_f1": 0.9333813943443637,
+    "size_kb": 465.5,
+    "zipped_kb": 217.8,
+    "max_abs_logit_diff_vs_pytorch": 7.62939453125e-06,
+    "agreement_with_pytorch": 1.0
+  },
+  "pruned_int8": {
+    "file": "pruned_int8.onnx",
+    "accuracy": 0.9276666666666666,
+    "macro_f1": 0.9322106564311179,
+    "size_kb": 132.3,
+    "zipped_kb": 67.1,
+    "max_abs_logit_diff_vs_pytorch": 3.7561111450195312,
+    "agreement_with_pytorch": 0.997
+  },
+  "student_fp32": {
+    "file": "student_fp32.onnx",
+    "accuracy": 0.9219166666666667,
+    "macro_f1": 0.9259125621926703,
+    "size_kb": 34.1,
+    "zipped_kb": 30.5,
+    "max_abs_logit_diff_vs_pytorch": 5.7220458984375e-06,
+    "agreement_with_pytorch": 1.0
+  },
+  "student_int8": {
+    "file": "student_int8.onnx",
+    "accuracy": 0.9211666666666667,
+    "macro_f1": 0.9249984448513271,
+    "size_kb": 19.9,
+    "zipped_kb": 10.2,
+    "max_abs_logit_diff_vs_pytorch": 2.2450637817382812,
+    "agreement_with_pytorch": 0.9975
+  },
+  "autoencoder_fp32": {
+    "file": "autoencoder_fp32.onnx",
+    "size_kb": 309.1,
+    "max_abs_diff_vs_pytorch": 1.9073486328125e-06
+  }
+}
