@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "classes": [
+    "normal",
+    "overheating",
+    "low_oil_pressure",
+    "intake_leak",
+    "misfire"
+  ],
+  "sensors": [
+    "rpm",
+    "engine_load",
+    "throttle",
+    "coolant_temp",
+    "oil_pressure",
+    "map",
+    "maf",
+    "fuel_trim"
+  ],
+  "window": 128,
+  "sample_rate_hz": 10,
+  "anomaly_threshold": 0.07133617252111435
+}
