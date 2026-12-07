@@ -8,3 +8,5 @@ models/*.pt
 docs/_preview/
 docs/DEMO.md
 docs/QA.md
+submission/
+docs/00_Submission_Cover.*
